@@ -1,0 +1,31 @@
+/* RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* REMOVE DEFAULT BROWSER GAP */
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ROOT CONTAINER */
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* APP FULL SCREEN */
+.app {
+  position: fixed;
+  inset: 0;           /* fills entire viewport */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
