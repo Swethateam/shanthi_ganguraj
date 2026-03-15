@@ -4,13 +4,17 @@ import BookFlip from "./Magazine";
 import GiftReveal from "./giftreveal";
 import LoveLetter from "./loveletter";
 
+
+
 export default function App() {
   const [page, setPage] = useState(0);
   const [code, setCode] = useState("");
   const [revealed, setRevealed] = useState(false);
   const [SECRET, setSECRET] = useState("");
   const canvasRef = useRef(null);
+  const bgMusic = useRef(null);
   const [showVideo, setShowVideo] = useState(false);
+  const [active, setActive] = useState(0);
 
   const [unlocked, setUnlocked] = useState(false);
   const [page2Visible, setPage2Visible] = useState(false);
@@ -66,17 +70,27 @@ export default function App() {
 };
 
     canvas.onmousedown = () => (drawing = true);
-    canvas.onmouseup = () => {
-      drawing = false;
-      setRevealed(true);
-    };
+  canvas.onmouseup = () => {
+  drawing = false;
+  setRevealed(true);
+
+  if (bgMusic.current) {
+    bgMusic.current.play().catch(()=>{});
+  }
+};
+
+
     canvas.onmousemove = draw;
 
     canvas.ontouchstart = () => (drawing = true);
-    canvas.ontouchend = () => {
-      drawing = false;
-      setRevealed(true);
-    };
+canvas.ontouchend = () => {
+  drawing = false;
+  setRevealed(true);
+
+  if (bgMusic.current) {
+    bgMusic.current.play().catch(()=>{});
+  }
+};
     canvas.ontouchmove = draw;
   }, []);
 
@@ -85,6 +99,10 @@ export default function App() {
     return (
       <div style={styles.bg}>
         <style>{keyframes}</style>
+       <audio ref={bgMusic} loop>
+  <source src="/audio/bg song.mp3" type="audio/mp3" />
+</audio>
+
 
         <div style={{ ...styles.bud, left: "8%", top: "65%" }} />
         <div style={{ ...styles.bud, left: "14%", top: "40%", animationDelay: "1.5s" }} />
@@ -150,9 +168,14 @@ export default function App() {
               onChange={(e) => setCode(e.target.value)}
             />
 
-            <button
+<button
   style={styles.button}
   onClick={() => {
+
+    if (bgMusic.current) {
+      bgMusic.current.play().catch(() => {});
+    }
+
     if (code === SECRET) {
       setPage(1);
     } else {
@@ -292,12 +315,13 @@ if (page === 1) {
           }}
         >
           <video
-            src="/video/videogangu.mp4"
+            src="/video/video.mp4"
             autoPlay
             controls
             onEnded={() => {
               setShowVideo(false);
               setPage(2);
+              
             }}
             style={{
               width: "100%",
